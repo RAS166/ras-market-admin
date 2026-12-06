@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAS MARKET | Administration</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --brown: #60432f;
+  --dark: #392719;
+  --beige: #f4eee5;
+  --light: #e8d9c8;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--beige);
+  color: var(--dark);
+}
+
+header {
+  background: var(--brown);
+  color: white;
+  padding: 22px 15px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+header p {
+  margin: 8px 0 0;
+  color: var(--light);
+}
+
+.container {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+.card {
+  background: var(--white);
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px #00000010;
+  margin-bottom: 20px;
+}
+
+h2, h3 {
+  color: var(--brown);
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #d8c6b3;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  padding: 13px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--brown);
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--dark);
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.full {
+  width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#message {
+  margin-top: 15px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 15px;
+}
+
+.stat {
+  background: var(--beige);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.stat h3 {
+  margin-top: 0;
+}
+
+.stat p {
+  margin-bottom: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.small {
+  color: #766452;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #766452;
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  .container {
+    margin: 15px auto;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">RAS MARKET</div>
+  <p>Espace administratif privé</p>
+</header>
+
+<main class="container">
+
+  <!-- CONNEXION -->
+  <section class="card" id="loginSection">
+    <h2>Connexion administrateur</h2>
+    <p>Accès réservé à l'administration de RAS MARKET.</p>
+
+    <form id="loginForm">
+      <input
+        type="email"
+        id="email"
+        placeholder="Adresse e-mail"
+        autocomplete="username"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Mot de passe"
+        autocomplete="current-password"
+        required
+      >
+
+      <button class="full" id="loginButton" type="submit">
+        Se connecter
+      </button>
+    </form>
+
+    <div id="message"></div>
+  </section>
+
+  <!-- TABLEAU DE BORD -->
+  <section id="dashboard" class="hidden">
+
+    <div class="card">
+      <div class="topbar">
+        <div>
+          <h2>Tableau de bord</h2>
+          <p class="small">Bienvenue dans ton espace administratif.</p>
+        </div>
+
+        <button id="logoutButton">Déconnexion</button>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <div class="stat">
+        <h3>Produits</h3>
+        <p>Gestion des articles de la boutique.</p>
+      </div>
+
+      <div class="stat">
+        <h3>Vendeurs</h3>
+        <p>Gestion des comptes vendeurs.</p>
+      </div>
+
+      <div class="stat">
+        <h3>Commandes</h3>
+        <p>Consultation des commandes.</p>
+      </div>
+
+      <div class="stat">
+        <h3>Messages</h3>
+        <p>Messagerie de la plateforme.</p>
+      </div>
+
+      <div class="stat">
+        <h3>Commission</h3>
+        <p>Commission de RAS MARKET : 10 %.</p>
+      </div>
+
+      <div class="stat">
+        <h3>Paiements</h3>
+        <p>Moyens prévus : NITA et AmanaTa.</p>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <h2>Administration de la boutique</h2>
+      <p>
+        Cet espace permettra de gérer les produits, les vendeurs,
+        les commandes et les paramètres de la plateforme.
+      </p>
+      <p class="small">
+        Les fonctions de gestion seront connectées aux données
+        Supabase dans les prochaines étapes.
+      </p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  © RAS MARKET - Tous droits réservés
+</footer>
+
+<script>
+/* =====================================
+   CONNEXION SUPABASE
+===================================== */
+
+// Remplacer ces deux valeurs par celles de ton projet Supabase.
+const SUPABASE_URL = "sb_publishable_ETp47Re4y3v1IeFTcLRV5w_sa7z5cNc";
+const SUPABASE_KEY = "https://djaupzuzfawglcbrudmk.supabase.co/rest/v1/";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
+
+/* =====================================
+   VÉRIFICATION DU RÔLE ADMIN
+===================================== */
+
+async function checkAdmin(user) {
+  const { data, error } = await db
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (error || !data || data.role !== "admin") {
+    await db.auth.signOut();
+    loginSection.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+    message.textContent =
+      "Accès refusé : compte administrateur requis.";
+    return;
+  }
+
+  loginSection.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+}
+
+/* =====================================
+   CONNEXION
+===================================== */
+
+document.getElementById("loginForm").addEventListener(
+  "submit",
+  async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    loginButton.disabled = true;
+    message.textContent = "Connexion en cours...";
+
+    const { data, error } = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    loginButton.disabled = false;
+
+    if (error) {
+      message.textContent = "Erreur : " + error.message;
+      return;
+    }
+
+    await checkAdmin(data.user);
+  }
+);
+
+/* =====================================
+   DÉCONNEXION
+===================================== */
+
+document.getElementById("logoutButton").addEventListener(
+  "click",
+  async function() {
+
+    await db.auth.signOut();
+
+    dashboard.classList.add("hidden");
+    loginSection.classList.remove("hidden");
+
+    document.getElementById("password").value = "";
+    message.textContent = "Déconnexion effectuée.";
+  }
+);
+
+/* =====================================
+   RESTAURATION DE SESSION
+===================================== */
+
+async function restoreSession() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    message.textContent = "Impossible de vérifier la session.";
+    return;
+  }
+
+  if (data.session) {
+    await checkAdmin(data.session.user);
+  }
+}
+
+restoreSession();
+
+</script>
+
+</body>
+</html>
